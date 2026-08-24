@@ -4,7 +4,7 @@ A production-shaped e-commerce REST API built with NestJS, Prisma and PostgreSQL
 
 ## Stack
 
-TypeScript · NestJS 10 · PostgreSQL · Prisma ORM 5 · Passport-JWT · bcrypt · class-validator · Swagger/OpenAPI · Jest
+TypeScript · NestJS 10 · PostgreSQL · Prisma ORM 5 · Passport-JWT · bcrypt · class-validator · Swagger/OpenAPI
 
 ## Features
 
@@ -77,5 +77,6 @@ Two things I would change if I rebuilt this:
 
 - `price` and `totalAmount` are typed `Float`. Floating point is the wrong representation for money — `0.1 + 0.2 !== 0.3` turns into cent-level drift once you start summing line items. `Decimal @db.Decimal(10, 2)` is the correct choice and is what I would use now.
 - Checkout writes several rows that must all succeed or all fail. That work belongs inside a single Prisma transaction.
+- Jest and Supertest are configured, but the only spec in `test/` is the default scaffold. The permission guards and the checkout flow are the two places that most need real coverage, and they have none.
 
 Built as part of an 8-month backend development program.
